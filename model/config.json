@@ -1,0 +1,8 @@
+{
+  "vocab_size": 4096,
+  "context": 256,
+  "width": 192,
+  "layers": 6,
+  "heads": 6,
+  "dropout": 0.1
+}
