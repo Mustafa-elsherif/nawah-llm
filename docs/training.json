@@ -1,0 +1,80 @@
+[
+ {
+  "step": 200,
+  "train": 6.5148,
+  "valid": 5.6962,
+  "minutes": 3.2
+ },
+ {
+  "step": 400,
+  "train": 5.3084,
+  "valid": 5.0495,
+  "minutes": 7.0
+ },
+ {
+  "step": 600,
+  "train": 4.8717,
+  "valid": 4.7879,
+  "minutes": 10.7
+ },
+ {
+  "step": 800,
+  "train": 4.6382,
+  "valid": 4.6271,
+  "minutes": 14.2
+ },
+ {
+  "step": 1000,
+  "train": 4.4864,
+  "valid": 4.5279,
+  "minutes": 17.4
+ },
+ {
+  "step": 1200,
+  "train": 4.3601,
+  "valid": 4.44,
+  "minutes": 20.7
+ },
+ {
+  "step": 1400,
+  "train": 4.2506,
+  "valid": 4.3526,
+  "minutes": 24.3
+ },
+ {
+  "step": 1600,
+  "train": 4.1636,
+  "valid": 4.2938,
+  "minutes": 27.8
+ },
+ {
+  "step": 1800,
+  "train": 4.0752,
+  "valid": 4.2489,
+  "minutes": 31.5
+ },
+ {
+  "step": 2000,
+  "train": 4.0149,
+  "valid": 4.2044,
+  "minutes": 35.3
+ },
+ {
+  "step": 2200,
+  "train": 3.9652,
+  "valid": 4.1743,
+  "minutes": 39.4
+ },
+ {
+  "step": 2400,
+  "train": 3.9374,
+  "valid": 4.1546,
+  "minutes": 43.7
+ },
+ {
+  "step": 2600,
+  "train": 3.9079,
+  "valid": 4.1476,
+  "minutes": 47.6
+ }
+]
