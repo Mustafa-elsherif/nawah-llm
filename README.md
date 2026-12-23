@@ -1,5 +1,13 @@
 # Nawah · نواة
 
+[**Live Arabic demo**](https://mustafa-elsherif.github.io/nawah-llm/) · [Release files](https://github.com/Mustafa-elsherif/nawah-llm/releases) · [Private security reports](https://github.com/Mustafa-elsherif/nawah-llm/security/advisories/new)
+
+جرّب توليد نص عربي على جهازك، وغيّر تنوع الكلمات وطول النص. النموذج قد يختلق معلومات.
+
+The browser downloads the published int8 checkpoint and tokenizer, checks their SHA-256 digests and runs the six transformer layers in a worker. Greedy mode is deterministic. Higher diversity samples from the top 20 candidates. The prompt and output share a 256-token context. No inference service or key is needed.
+
+![Live browser interface](docs/images/live.png)
+
 A small Arabic language model built from scratch: tokenizer, transformer, training, fine-tuning and int8 weights.
 
 [![ci](https://github.com/Mustafa-elsherif/nawah-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/Mustafa-elsherif/nawah-llm/actions/workflows/ci.yml)
