@@ -1,0 +1,24 @@
+{
+  "before": {
+    "f1": 0.0014,
+    "f1_ci95": [
+      0.0007,
+      0.0023
+    ],
+    "exact": 0.0,
+    "answer_is_in_passage": 0.0,
+    "tokens_per_model_call": 1.26
+  },
+  "questions": 1610,
+  "questions_too_long": 572,
+  "after": {
+    "f1": 0.0167,
+    "f1_ci95": [
+      0.0117,
+      0.0223
+    ],
+    "exact": 0.0062,
+    "answer_is_in_passage": 0.4752,
+    "tokens_per_model_call": 0.72
+  }
+}
