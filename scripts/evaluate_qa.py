@@ -30,7 +30,7 @@ def interval(values: list[float], groups: list[str], rounds: int = 2000) -> list
 
 def main() -> None:
     result: dict = {}
-    for name, folder in (("before", "model"), ("after", "model-qa")):
+    for name, folder in (("before", "runs/base"), ("after", "runs/qa")):
         model, tokenizer = load(ROOT / folder)
         context = model.config.context
         examples = read_examples([RAW / "Arabic-SQuAD.json", RAW / "arcd-test.json"], "test")

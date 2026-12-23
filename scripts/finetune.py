@@ -26,7 +26,7 @@ def main() -> None:
     args = parser.parse_args()
     torch.manual_seed(7)
     rng = random.Random(7)  # noqa: S311 - shuffling, not security
-    model, tokenizer = load(ROOT / "model")
+    model, tokenizer = load(ROOT / "runs" / "base")
     context = model.config.context
     rows = [
         row
@@ -54,7 +54,7 @@ def main() -> None:
             minutes = (time.perf_counter() - started) / 60
             print(f"step {step + 1}: loss {running / 100:.3f}, {minutes:.1f} min", flush=True)
             running = 0.0
-    save(ROOT / "model-qa", merge_lora(model), tokenizer)
+    save(ROOT / "runs" / "qa", merge_lora(model), tokenizer)
 
 
 if __name__ == "__main__":

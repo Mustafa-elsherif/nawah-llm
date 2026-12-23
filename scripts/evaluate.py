@@ -22,7 +22,7 @@ FILES = ("Arabic-SQuAD.json", "arcd-train.json", "arcd-test.json")
 
 
 def main() -> None:
-    model, tokenizer = load(ROOT / "model")
+    model, tokenizer = load(ROOT / "runs" / "base")
     splits = split_articles(read_articles(ROOT / "data" / "raw" / f for f in FILES))
     train = encode_documents(tokenizer, splits["train"])
     result: dict = {
@@ -52,7 +52,7 @@ def main() -> None:
             (Path(folder) / "model.safetensors").stat().st_size / 1e6, 2
         )
     result["float_megabytes"] = round(
-        (ROOT / "model" / "model.safetensors").stat().st_size / 1e6, 2
+        (ROOT / "runs" / "base" / "model.safetensors").stat().st_size / 1e6, 2
     )
 
     # Continue the first words of unseen passages, as a person would use it.

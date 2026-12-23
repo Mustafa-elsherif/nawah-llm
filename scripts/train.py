@@ -44,7 +44,7 @@ def main() -> None:
     parser.add_argument("--rate", type=float, default=2e-3)
     parser.add_argument("--vocab", type=int, default=4096)
     parser.add_argument("--every", type=int, default=200)
-    parser.add_argument("--out", type=Path, default=ROOT / "model")
+    parser.add_argument("--out", type=Path, default=ROOT / "runs" / "base")
     args = parser.parse_args()
 
     torch.manual_seed(7)
