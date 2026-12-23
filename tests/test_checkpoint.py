@@ -20,3 +20,11 @@ def test_mismatched_tokenizer_is_refused(tmp_path):
     save(tmp_path, Nawah(CONFIG), Tokenizer([(97, 98)]))
     with pytest.raises(ValueError, match="belong"):
         load(tmp_path)
+
+
+def test_int8_round_trip_is_close(tmp_path):
+    model = Nawah(CONFIG).eval()
+    save(tmp_path, model, Tokenizer([]), int8=True)
+    again, _ = load(tmp_path)
+    ids = torch.randint(0, 257, (1, 8))
+    assert torch.allclose(model(ids)[0], again(ids)[0], atol=0.01)
