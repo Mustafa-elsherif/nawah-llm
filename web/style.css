@@ -9,3 +9,4 @@ button.primary{background:var(--accent);color:white;padding-inline:26px}button:d
 output,blockquote,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;font-size:21px;line-height:2}
 blockquote{padding:0 16px;border-inline-start:4px solid var(--accent)}footer{border-top:1px solid #d6d8d4;margin-top:20px}p{margin:6px 0 12px}
 body{--accent:#503890;--tint:#eee8ff}output{color:var(--accent)}
+#choices>div{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 70px;align-items:center;gap:10px;font-size:14px;margin:6px 0}progress{width:100%;accent-color:var(--accent)}

@@ -25,6 +25,12 @@ self.onmessage=async ({data:{prompt,limit,temperature}})=>{
     const generated=[];
     for(let i=0;i<limit;i++){
       const top=Array.from(scores.keys()).sort((a,b)=>scores[b]-scores[a]).slice(0,20);
+      if (i===0) {
+        const denom=scores.reduce((s,x)=>s+Math.exp(x-scores[top[0]]),0);
+        const choices=top.slice(0,5).map(id=>({id,token:id===256?"نهاية النص":t.decode([id]),
+          p:Math.exp(scores[id]-scores[top[0]])/denom}));
+        postMessage({state:"choices",choices});
+      }
       const probs=top.map(id=>Math.exp((scores[id]-scores[top[0]])/(temperature||1)));
       let u=Math.random()*probs.reduce((a,b)=>a+b);
       const id=temperature ? top[probs.findIndex(p=>(u-=p)<=0)]??top[0] : top[0];

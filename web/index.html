@@ -7,13 +7,14 @@
 <h1>كيف يُكمل النموذج جملتك؟</h1>
 <p>جرّب نموذجًا عربيًا صغيرًا يتنبأ بالرمز التالي على جهازك. قد يختلق معلومات، فلا تعتمد عليه للإجابة عن الأسئلة.</p>
 <section><label for="q">بداية النص</label>
-<textarea id="q" rows="2" maxlength="180">تقع المدينة</textarea>
-<nav><button>في عام</button><button>تأسست الجامعة</button><button>تقع المدينة</button></nav>
+<textarea id="q" rows="2" maxlength="180">في القرن</textarea>
+<nav><button>في عام</button><button>تأسست الجامعة</button><button>في القرن</button></nav>
 <hr><div class="row"><label>عدد الرموز <select id="n"><option>12</option><option selected>24</option><option>48</option></select></label>
 <label>التنوع <select id="temp"><option value="0">الأرجح</option><option value="0.7">متوسط</option><option value="1">أعلى</option></select></label>
 <button class="primary" id="go" disabled>أكمل النص</button></div></section>
 <section><div class="row"><h2>النص المُولّد</h2><small id="status" role="status">جارٍ تحميل النموذج والتحقق منه…</small></div>
 <span id="prefix"></span><output id="result"></output><small id="stats"></small></section>
+<section><h2>أول رمز بعد النص</h2><small>أعلى خمسة احتمالات من المفردات كاملة قبل ضبط التنوع. قد يمثل الرمز جزءًا من كلمة.</small><div id="choices"></div></section>
 <details><summary>كيف تقرأ النتيجة؟</summary>الرمز قد يكون جزءًا من كلمة. اختيار «الأرجح» يكرر نفس النتيجة، وزيادة التنوع تسمح بالسحب من أفضل ٢٠ احتمالًا. تتوقف التجربة عند رمز النهاية أو الحد المختار.</details></main>
 <footer>Mustafa ElSherif · <a href="https://github.com/Mustafa-elsherif/nawah-llm/blob/main/docs/model_card.md">بطاقة النموذج</a></footer>
 <script type="module" src="app.mjs"></script></body></html>

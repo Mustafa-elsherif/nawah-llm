@@ -4,7 +4,7 @@
 
 جرّب توليد نص عربي على جهازك، وغيّر تنوع الكلمات وطول النص. النموذج قد يختلق معلومات.
 
-The browser downloads the published int8 checkpoint and tokenizer, checks their SHA-256 digests and runs the six transformer layers in a worker. Greedy mode is deterministic. Higher diversity samples from the top 20 candidates. The prompt and output share a 256-token context. No inference service or key is needed.
+The browser downloads the published int8 checkpoint and tokenizer, checks their SHA-256 digests and runs the six transformer layers in a worker. The live site also shows the five most likely first tokens before sampling. The v0.1.0 download predates this visualization. Greedy mode is deterministic. Higher diversity samples from the top 20 candidates. The prompt and output share a 256-token context. No inference service or key is needed.
 
 ![Live browser interface](docs/images/live.png)
 

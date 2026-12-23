@@ -17,14 +17,15 @@ def exercise(page, width):
     page.click("#go")
     page.locator("#stats").filter(has_text="رموز").wait_for()
     first = page.inner_text("#result")
-    assert len(first) > 1
+    assert len(first.strip()) > 10
+    assert page.locator("#choices progress").count() == 5
     page.click("#go")
     page.locator("#stats").filter(has_text="رموز").wait_for()
     assert first == page.inner_text("#result")
     page.fill("#q", " ")
     page.click("#go")
     page.locator("#status").filter(has_text="أقصر").wait_for()
-    page.fill("#q", "تقع المدينة")
+    page.fill("#q", "في القرن")
     page.click("#go")
     page.locator("#stats").filter(has_text="رموز").wait_for()
     assert page.evaluate("document.documentElement.scrollWidth") <= width
