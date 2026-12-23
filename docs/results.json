@@ -1,0 +1,40 @@
+{
+  "parameters": 3443136,
+  "vocabulary": 4096,
+  "tokens": {
+    "train": 1778081,
+    "valid": 163202,
+    "test": 92294
+  },
+  "models": {
+    "Kneser-Ney 2-gram": {
+      "perplexity": 165.82,
+      "bits_per_byte": 1.3253
+    },
+    "Kneser-Ney 3-gram": {
+      "perplexity": 108.25,
+      "bits_per_byte": 1.2147
+    },
+    "Kneser-Ney 4-gram": {
+      "perplexity": 107.66,
+      "bits_per_byte": 1.2133
+    },
+    "Nawah": {
+      "perplexity": 68.67,
+      "bits_per_byte": 1.0967
+    },
+    "Nawah int8": {
+      "perplexity": 68.67,
+      "bits_per_byte": 1.0967
+    }
+  },
+  "xz_bits_per_byte": 1.7351,
+  "int8_megabytes": 3.52,
+  "float_megabytes": 13.78,
+  "generation": {
+    "samples": 100,
+    "tokens_per_second": 431,
+    "copied_share": 0.0012,
+    "unseen_text_copied_share": 0.002
+  }
+}
