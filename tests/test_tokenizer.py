@@ -23,8 +23,10 @@ def test_round_trip_is_exact(tok, text):
 def test_random_unicode_round_trip(tok):
     rng = random.Random(0)
     for _ in range(300):
-        text = "".join(chr(rng.choice([rng.randrange(0xD800), rng.randrange(0xE000, 0x11000)]))
-                       for _ in range(12))
+        text = "".join(
+            chr(rng.choice([rng.randrange(0xD800), rng.randrange(0xE000, 0x11000)]))
+            for _ in range(12)
+        )
         assert tok.decode(tok.encode(text)) == text
 
 
