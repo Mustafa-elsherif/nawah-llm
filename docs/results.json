@@ -2,39 +2,39 @@
   "parameters": 3443136,
   "vocabulary": 4096,
   "tokens": {
-    "train": 1778081,
-    "valid": 163202,
-    "test": 92294
+    "train": 5856924,
+    "valid": 262007,
+    "test": 304991
   },
   "models": {
     "Kneser-Ney 2-gram": {
-      "perplexity": 165.82,
-      "bits_per_byte": 1.3253
+      "perplexity": 137.7,
+      "bits_per_byte": 1.2508
     },
     "Kneser-Ney 3-gram": {
-      "perplexity": 108.25,
-      "bits_per_byte": 1.2147
+      "perplexity": 68.7,
+      "bits_per_byte": 1.0742
     },
     "Kneser-Ney 4-gram": {
-      "perplexity": 107.66,
-      "bits_per_byte": 1.2133
+      "perplexity": 60.84,
+      "bits_per_byte": 1.0433
     },
     "Nawah": {
-      "perplexity": 68.67,
-      "bits_per_byte": 1.0967
+      "perplexity": 57.4,
+      "bits_per_byte": 1.0286
     },
     "Nawah int8": {
-      "perplexity": 68.67,
-      "bits_per_byte": 1.0967
+      "perplexity": 57.41,
+      "bits_per_byte": 1.0286
     }
   },
-  "xz_bits_per_byte": 1.7351,
+  "xz_bits_per_byte": 1.682,
   "int8_megabytes": 3.52,
   "float_megabytes": 13.78,
   "generation": {
     "samples": 100,
-    "tokens_per_second": 431,
-    "copied_share": 0.0012,
-    "unseen_text_copied_share": 0.002
+    "tokens_per_second": 7,
+    "copied_share": 0.0069,
+    "unseen_text_copied_share": 0.0551
   }
 }
