@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nawah-llm"
-version = "0.1.0"
+version = "0.2.0"
 description = "A small Arabic language model built from scratch, from tokenizer to int8 inference"
 readme = "README.md"
 requires-python = ">=3.11"
