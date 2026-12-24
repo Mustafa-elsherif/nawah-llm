@@ -1,6 +1,6 @@
 const checksums={
-  'model.safetensors':'66772bfb822ee05f92c7489fcf91fde0f64cea15459e0675833a6a1922161230',
-  'tokenizer.json':'c61e1eea9e1f36f334acb8ff1ec0b5d5f4f57d6bfed715440171b2c76adf1d83'
+  'model.safetensors':'05de3faa0c9a5c66dd6b254a5ce68176467b190a676d0f3c2ea8ef64dd62148f',
+  'tokenizer.json':'4d6086eb7eb50af72a1c4357a038aca10bd4e952e029b7f102c8bb14d421388a'
 };
 export async function verify(name,buffer) {
   const digest=await crypto.subtle.digest('SHA-256',buffer);
