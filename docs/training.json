@@ -1,80 +1,80 @@
 [
  {
   "step": 200,
-  "train": 6.5148,
-  "valid": 5.6962,
-  "minutes": 3.2
+  "train": 6.6167,
+  "valid": 5.5599,
+  "minutes": 4.2
  },
  {
   "step": 400,
-  "train": 5.3084,
-  "valid": 5.0495,
-  "minutes": 7.0
+  "train": 5.4021,
+  "valid": 4.942,
+  "minutes": 8.3
  },
  {
   "step": 600,
-  "train": 4.8717,
-  "valid": 4.7879,
-  "minutes": 10.7
+  "train": 4.9696,
+  "valid": 4.6377,
+  "minutes": 12.2
  },
  {
   "step": 800,
-  "train": 4.6382,
-  "valid": 4.6271,
-  "minutes": 14.2
+  "train": 4.7792,
+  "valid": 4.4633,
+  "minutes": 16.0
  },
  {
   "step": 1000,
-  "train": 4.4864,
-  "valid": 4.5279,
-  "minutes": 17.4
+  "train": 4.6227,
+  "valid": 4.3434,
+  "minutes": 20.4
  },
  {
   "step": 1200,
-  "train": 4.3601,
-  "valid": 4.44,
-  "minutes": 20.7
+  "train": 4.5053,
+  "valid": 4.2377,
+  "minutes": 33.1
  },
  {
   "step": 1400,
-  "train": 4.2506,
-  "valid": 4.3526,
-  "minutes": 24.3
+  "train": 4.3991,
+  "valid": 4.1465,
+  "minutes": 37.2
  },
  {
   "step": 1600,
-  "train": 4.1636,
-  "valid": 4.2938,
-  "minutes": 27.8
+  "train": 4.3294,
+  "valid": 4.072,
+  "minutes": 41.4
  },
  {
   "step": 1800,
-  "train": 4.0752,
-  "valid": 4.2489,
-  "minutes": 31.5
+  "train": 4.265,
+  "valid": 4.0114,
+  "minutes": 45.7
  },
  {
   "step": 2000,
-  "train": 4.0149,
-  "valid": 4.2044,
-  "minutes": 35.3
+  "train": 4.229,
+  "valid": 3.9626,
+  "minutes": 51.2
  },
  {
   "step": 2200,
-  "train": 3.9652,
-  "valid": 4.1743,
-  "minutes": 39.4
+  "train": 4.1313,
+  "valid": 3.9268,
+  "minutes": 57.8
  },
  {
   "step": 2400,
-  "train": 3.9374,
-  "valid": 4.1546,
-  "minutes": 43.7
+  "train": 4.1061,
+  "valid": 3.9033,
+  "minutes": 61.7
  },
  {
   "step": 2600,
-  "train": 3.9079,
-  "valid": 4.1476,
-  "minutes": 47.6
+  "train": 4.1016,
+  "valid": 3.8896,
+  "minutes": 74.9
  }
 ]
