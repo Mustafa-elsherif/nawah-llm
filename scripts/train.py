@@ -11,13 +11,12 @@ from pathlib import Path
 import torch
 
 from nawah.checkpoint import save
-from nawah.data import batch, encode_documents, read_articles, split_articles
+from nawah.data import batch, encode_documents, read_chronicles, split_articles
 from nawah.evaluate import total_nats
 from nawah.model import Config, Nawah
 from nawah.tokenizer import Tokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("Arabic-SQuAD.json", "arcd-train.json", "arcd-test.json")
 
 
 def learning_rate(step: int, steps: int, peak: float, warmup: int = 100) -> float:
@@ -45,11 +44,12 @@ def main() -> None:
     parser.add_argument("--vocab", type=int, default=4096)
     parser.add_argument("--every", type=int, default=200)
     parser.add_argument("--out", type=Path, default=ROOT / "runs" / "base")
+    parser.add_argument("--resume", action="store_true", help="go on from the last saved state")
     args = parser.parse_args()
 
     torch.manual_seed(7)
     generator = torch.Generator().manual_seed(7)
-    splits = split_articles(read_articles(ROOT / "data" / "raw" / f for f in FILES))
+    splits = split_articles(read_chronicles(ROOT / "data" / "books"))
     tokenizer = Tokenizer.train(splits["train"], args.vocab)
     train = encode_documents(tokenizer, splits["train"])
     valid = encode_documents(tokenizer, splits["valid"])
@@ -58,8 +58,17 @@ def main() -> None:
     print(f"{model.size():,} parameters, {len(train):,} training tokens", flush=True)
 
     history, best, started = [], float("inf"), time.perf_counter()
-    running = 0.0
-    for step in range(args.steps):
+    running, first, state_file = 0.0, 0, args.out / "state.pt"
+    if args.resume and state_file.exists():
+        state = torch.load(state_file, weights_only=True)
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        generator.set_state(state["generator"])
+        torch.set_rng_state(state["dropout"])
+        history, best, first = state["history"], state["best"], state["step"]
+        started -= history[-1]["minutes"] * 60
+        print(f"going on from step {first}", flush=True)
+    for step in range(first, args.steps):
         model.train()
         for group in optimizer.param_groups:
             group["lr"] = learning_rate(step, args.steps, args.rate)
@@ -89,6 +98,21 @@ def main() -> None:
             if score < best:
                 best = score
                 save(args.out, model, tokenizer)
+            # Enough to go on from here with the same batches after an interruption.
+            partial = state_file.with_suffix(".part")
+            torch.save(
+                {
+                    "model": model.state_dict(),
+                    "optimizer": optimizer.state_dict(),
+                    "generator": generator.get_state(),
+                    "dropout": torch.get_rng_state(),
+                    "history": history,
+                    "best": best,
+                    "step": step + 1,
+                },
+                partial,
+            )
+            partial.replace(state_file)
     (ROOT / "docs" / "training.json").write_text(json.dumps(history, indent=1) + "\n")
 
 
