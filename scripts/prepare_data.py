@@ -1,7 +1,7 @@
 """Download the training text at pinned commits and verify every file.
 
-Eight books by historians of Egypt, from the OpenITI corpus (CC BY-NC-SA 4.0), from the conquest in the
-seventh century to Napoleon's in 1798. See docs/DATA.md.
+Eight books by historians of Egypt, from the OpenITI corpus (CC BY-NC-SA 4.0), from the
+conquest in the seventh century to Napoleon's in 1798. See docs/DATA.md.
 """
 
 from __future__ import annotations
@@ -62,7 +62,8 @@ def main() -> int:
         path = TARGET / f"{name}.txt"
         if not path.exists():
             partial = path.with_suffix(".part")
-            urllib.request.urlretrieve(f"https://raw.githubusercontent.com/OpenITI/{address}", partial)
+            url = f"https://raw.githubusercontent.com/OpenITI/{address}"
+            urllib.request.urlretrieve(url, partial)
             partial.replace(path)
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             path.unlink()

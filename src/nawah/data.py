@@ -40,21 +40,22 @@ def _plain(line: str) -> str:
 def read_chronicles(folder: str | Path) -> dict[str, list[str]]:
     """The sections of OpenITI books, each with a name of its own: book, then its number.
 
-    A heading starts a section. Inside it, the lines that a page or a line break cut are one paragraph
-    again, and the marks of the corpus, its page numbers and the editors' note numbers are left out.
+    A heading starts a section. Inside it, the lines that a page or a line break cut are one
+    paragraph again, and the marks of the corpus, its page numbers and the editors' note numbers
+    are left out.
     """
     sections: dict[str, list[str]] = {}
     for path in sorted(Path(folder).glob("*.txt")):
         body = path.read_text(encoding="utf-8").partition(_HEADER_END)[2]
         if not body:
             raise ValueError(f"{path.name} is not an OpenITI text")
-        n, paragraphs = 0, []
+        n, paragraphs, book = 0, [], path.stem
 
-        def close() -> None:
+        def close(book: str = book) -> None:
             nonlocal n, paragraphs
             text = "\n".join(p for p in paragraphs if len(p) > 1)
             if len(text) > 40:
-                sections[f"{path.stem}/{n:05d}"] = [text]
+                sections[f"{book}/{n:05d}"] = [text]
                 n += 1
             paragraphs = []
 
