@@ -20,7 +20,7 @@ def main() -> None:
     fig, (left, right) = plt.subplots(1, 2, figsize=(9, 3.4), layout="constrained")
 
     steps = [h["step"] for h in history]
-    for key, label, color in (("train", "Training", "#d9a27e"), ("valid", "Unseen", "#9c3d1b")):
+    for key, label, color in (("train", "Training", "#d3a07a"), ("valid", "Unseen", "#a3261b")):
         values = [math.exp(h[key]) for h in history]
         left.plot(steps, values, color=color, linewidth=2)
         left.annotate(
@@ -40,7 +40,7 @@ def main() -> None:
 
     names = ["Kneser-Ney 2-gram", "Kneser-Ney 3-gram", "Kneser-Ney 4-gram", "Nawah"]
     values = [models[n]["perplexity"] for n in names]
-    bars = right.barh(names, values, color=["#d8d2cc"] * 3 + ["#9c3d1b"], height=0.6)
+    bars = right.barh(names, values, color=["#d8d2cc"] * 3 + ["#a3261b"], height=0.6)
     right.bar_label(bars, fmt="%.0f", padding=4)
     right.set_title("Test perplexity, lower is better", loc="left", fontsize=10)
     right.invert_yaxis()
