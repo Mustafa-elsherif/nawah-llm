@@ -7,7 +7,7 @@
 | Context | 256 tokens |
 | Vocabulary | 4,096 byte-level BPE tokens |
 | Training text | 10,178 sections of eight histories of Egypt, 3.49 million words, 5.86 million tokens |
-| Training cost | 2,600 steps, about 50 minutes on two CPU cores |
+| Training cost | 2,600 steps, 90 minutes on two shared CPU cores, with one restart from a checkpoint |
 | Files | 3.5 MB with int8 weights |
 | Licence | Code MIT; weights CC BY-NC-SA 4.0 |
 

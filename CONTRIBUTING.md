@@ -10,7 +10,7 @@ To rebuild the model:
 
 ```bash
 python scripts/prepare_data.py   # eight OpenITI books at pinned commits, each checked
-python scripts/train.py          # about 50 minutes on two CPU cores; --resume goes on after a stop
+python scripts/train.py          # about 90 minutes on two CPU cores; --resume goes on after a stop
 python scripts/export.py         # int8 copy into model/
 python scripts/evaluate.py
 python scripts/make_parity.py    # what the browser engine must reproduce

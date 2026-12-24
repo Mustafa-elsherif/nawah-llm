@@ -50,7 +50,7 @@ pip install .
 nawah write "ثم دخلت سنة" --seed 1 --max-tokens 60
 ```
 
-Training it again takes about 50 minutes on two CPU cores; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Training it again took 90 minutes on two CPU cores that were also doing other work; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What is inside
 
