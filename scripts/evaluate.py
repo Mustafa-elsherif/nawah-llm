@@ -11,19 +11,18 @@ from pathlib import Path
 import numpy as np
 
 from nawah.checkpoint import load, save
-from nawah.data import encode_documents, read_articles, split_articles
+from nawah.data import encode_documents, read_chronicles, split_articles
 from nawah.evaluate import report, total_nats
 from nawah.generate import stream
 from nawah.memorization import CopyDetector
 from nawah.ngram import KneserNey
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("Arabic-SQuAD.json", "arcd-train.json", "arcd-test.json")
 
 
 def main() -> None:
     model, tokenizer = load(ROOT / "runs" / "base")
-    splits = split_articles(read_articles(ROOT / "data" / "raw" / f for f in FILES))
+    splits = split_articles(read_chronicles(ROOT / "data" / "books"))
     train = encode_documents(tokenizer, splits["train"])
     result: dict = {
         "parameters": model.size(),
