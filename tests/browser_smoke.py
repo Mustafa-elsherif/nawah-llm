@@ -1,7 +1,6 @@
 """Exercise the public build on desktop and mobile, without external services."""
 
 import os
-import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -14,6 +13,7 @@ def exercise(page, width):
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.set_default_timeout(12000)
     page.goto(f"http://127.0.0.1:{http.server_port}/", wait_until="networkidle")
+    page.select_option("#temp", "0")  # the most likely token each time, so two runs agree
     page.click("#go")
     page.locator("#stats").filter(has_text="رموز").wait_for()
     first = page.inner_text("#result")
@@ -25,13 +25,13 @@ def exercise(page, width):
     page.fill("#q", " ")
     page.click("#go")
     page.locator("#status").filter(has_text="أقصر").wait_for()
-    page.fill("#q", "في القرن")
+    page.fill("#q", "وفيها توفي")
     page.click("#go")
     page.locator("#stats").filter(has_text="رموز").wait_for()
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert not errors, errors
-    if os.getenv("CAPTURE") and width == 1280:
-        page.screenshot(path="docs/images/live.png", full_page=True)
+    assert page.evaluate("document.fonts.check('600 30px Kufi')")
+    assert page.evaluate("document.querySelector('.nile img').naturalWidth") > 0
 
 
 if __name__ == "__main__":
@@ -40,9 +40,7 @@ if __name__ == "__main__":
         Thread(target=http.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(
-                    executable_path=os.getenv("CHROME_BIN") or shutil.which("google-chrome")
-                )
+                browser = p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL") or None)
                 for size in [(390, 844), (1280, 900)]:
                     tab = browser.new_page(
                         viewport=dict(zip(("width", "height"), size, strict=True))
