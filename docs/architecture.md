@@ -17,7 +17,7 @@ flowchart LR
 | Bytes underneath the tokenizer | Every string survives a round trip, including diacritics and emoji |
 | Rotary positions | No position weights to learn, and attention depends on distance only |
 | Shared input and output weights | The vocabulary table holds 23% of all parameters, so a second copy would cost almost as much as two extra blocks |
-| Article-level splits | Passages of one article repeat names and phrases, and splitting by passage would leak them into the test |
+| Splits by section | A section is kept whole, so no sentence is cut between training and test. Neighbouring sections can still fall on different sides, and the evaluation says so |
 | Kneser-Ney baseline | It shows whether the neural model earns its cost |
 | Bits per byte | Perplexity depends on the tokenizer. Bits per byte does not |
 
@@ -27,4 +27,4 @@ Generation keeps the keys and values of earlier tokens and processes one new tok
 
 ## Prompt lookup
 
-Answers to questions often copy words from the passage. `speculative.py` guesses the next tokens from an earlier match and checks them in one pass. The output equals plain greedy decoding, which a test verifies.
+Chronicles repeat names and formulas. `speculative.py` guesses the next tokens from an earlier match and checks them in one pass. The output equals plain greedy decoding, which a test verifies.
