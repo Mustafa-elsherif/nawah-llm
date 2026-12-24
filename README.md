@@ -1,43 +1,56 @@
 # Nawah · نواة
 
-[**Live Arabic demo**](https://mustafa-elsherif.github.io/nawah-llm/) · [Release files](https://github.com/Mustafa-elsherif/nawah-llm/releases) · [Private security reports](https://github.com/Mustafa-elsherif/nawah-llm/security/advisories/new)
-
-جرّب توليد نص عربي على جهازك، وغيّر تنوع الكلمات وطول النص. النموذج قد يختلق معلومات.
-
-The browser downloads the published int8 checkpoint and tokenizer, checks their SHA-256 digests and runs the six transformer layers in a worker. The live site also shows the five most likely first tokens before sampling. The v0.1.0 download predates this visualization. Greedy mode is deterministic. Higher diversity samples from the top 20 candidates. The prompt and output share a 256-token context. No inference service or key is needed.
-
-![Live browser interface](docs/images/live.png)
-
-A small Arabic language model built from scratch: tokenizer, transformer, training, fine-tuning and int8 weights.
+A small Arabic language model, built from scratch, that writes in the voice of Egypt's chroniclers.
 
 [![ci](https://github.com/Mustafa-elsherif/nawah-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/Mustafa-elsherif/nawah-llm/actions/workflows/ci.yml)
 [![security](https://github.com/Mustafa-elsherif/nawah-llm/actions/workflows/security.yml/badge.svg)](https://github.com/Mustafa-elsherif/nawah-llm/actions/workflows/security.yml)
-[![licence](https://img.shields.io/badge/licence-MIT-9c3d1b)](LICENSE)
+[![code](https://img.shields.io/badge/code-MIT-a3261b)](LICENSE)
+[![weights](https://img.shields.io/badge/weights-CC%20BY--NC--SA%204.0-6e5a44)](model/README.md)
 
-Nawah has 3.4 million parameters and was trained in 48 minutes on two CPU cores. The trained model is in this repository and takes 3.5 MB. It is made for reading, running and changing, so every part is short and tested.
+[**Try it in your browser**](https://mustafa-elsherif.github.io/nawah-llm/) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md) · [Data](docs/DATA.md)
 
-It writes Arabic that sounds like an encyclopedia and is often untrue. It is not a chatbot.
+![Inside the Roda Nilometer, beside the title of the page](docs/images/hero.webp)
 
-## Try it
+*Nawah* (نواة) means a kernel or a seed. The model has 3.4 million parameters and learned from eight histories of Egypt, from Ibn Abd al-Hakam in the ninth century to al-Jabarti in the nineteenth: 3.5 million words. The tokenizer, transformer, training loop, sampling and int8 weights are all written here, in short tested files. The page runs the same weights in JavaScript, after checking their SHA-256, and nothing you type leaves your device.
+
+**It invents history.** It produces the form of a chronicle, with years, sultans, deaths and the height of the Nile, and the events are made up. Do not take a fact from it.
+
+## What it writes
+
+An actual output for the prompt وفيها توفي الأمير ("and in that year died the emir"), seed 1, invented names included:
+
+> وفيها توفي الأمير سيف الدين بيبرس بن عبد الله بن محمد بن عبد الله ابن السلطان الملك العادل أبو المظفر يوسف ابن السلطان صلاح الدين يوسف بن أيوب
+
+![The page completing a line as a folio, with the opening in red](docs/images/folio.webp)
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="The page on a phone"></p>
+
+## Results
+
+On 582 sections it never saw (304,991 tokens):
+
+| Model | Perplexity | Bits per byte |
+|---|---|---|
+| Kneser-Ney 2-gram | 137.7 | 1.251 |
+| Kneser-Ney 3-gram | 68.7 | 1.074 |
+| Kneser-Ney 4-gram | 60.8 | 1.043 |
+| **Nawah** | **57.4** | **1.029** |
+| Nawah, int8 (3.5 MB) | 57.4 | 1.029 |
+
+The margin over counting four-word patterns is **small, 6%**. Chronicles are formulaic and their authors copied one another: 5.5% of the tokens in the unseen sections already sit in a 12-token run of the training books. That is ground where n-grams do well. In Nawah's own writing the share is 0.7%, so it is not reciting. The [evaluation](docs/evaluation.md) has the details.
+
+![Perplexity during training, and against n-gram baselines](docs/images/results.png)
+
+## Run it
 
 ```bash
 git clone https://github.com/Mustafa-elsherif/nawah-llm && cd nawah-llm
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install .
-nawah write "تقع مدينة القاهرة" --seed 1 --max-tokens 50
+nawah write "ثم دخلت سنة" --seed 1 --max-tokens 60
 ```
 
-An actual output, invented content included:
-
-> تقع مدينة القاهرة ، التي تدعم العديد من المدن اليونانية ، التي تنطوي على أن هناك بعض المنظمات التي لم تكن شديدة . كانت هذه المنطقة نفسها شائعة جد ا ، وكان هناك اختلافات في السجيرات والآباء
-
-## Results
-
-![Perplexity during training, and against n-gram baselines](docs/images/results.png)
-
-On unseen articles, Nawah's perplexity is 36% lower than that of the best n-gram model trained on the same text. Packing the weights as int8 cuts the file to a quarter with no measurable loss.
-
-Fine-tuning for question answering **did not work**: token F1 reached only 1.7%. The model learned to copy phrases from the passage, but not the right ones. [The evaluation](docs/evaluation.md) has the details.
+Training it again takes about 50 minutes on two CPU cores; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What is inside
 
@@ -56,8 +69,10 @@ The [design notes](docs/architecture.md) explain the choices. To train it yourse
 
 ## بالعربية
 
-نواة نموذج لغوي عربي صغير مبني من الصفر لأغراض التعلم والتجربة. يكتب نصا يشبه أسلوب الموسوعات، لكنه يخترع المعلومات، فلا تعتمد عليه في أي حقيقة.
+نواة نموذج لغوي عربي صغير مبني من الصفر، تعلّم من ثمانية كتب في تاريخ مصر، من فتوح ابن عبد الحكم إلى عجائب الآثار للجبرتي، ويكتب بأسلوبها: السنين والسلاطين والوفيات ووفاء النيل. الأخبار التي يكتبها مخترعة، فلا تأخذ منه تاريخًا. تفوّقه على عدّ أنماط الكلمات صغير، نحو ٦٪، وهذا مكتوب بوضوح في التقييم. يعمل في المتصفح على جهازك.
 
-## Licence
+## Credits
 
-MIT. The training text belongs to its authors and is credited in the [model card](docs/model_card.md).
+Text: the [OpenITI corpus](https://openiti.org), CC BY-NC-SA 4.0. Photograph: inside the Roda Nilometer by Roland Unger, CC BY-SA 3.0. Typefaces: Amiri and Reem Kufi, SIL Open Font License. See [CREDITS.md](CREDITS.md).
+
+Code: MIT, Mustafa ElSherif. Weights: CC BY-NC-SA 4.0, for non-commercial use, because the training text is.
