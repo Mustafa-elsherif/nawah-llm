@@ -1,20 +1,71 @@
-<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>نواة · مختبر اللغة العربية</title><link rel="stylesheet" href="style.css"></head><body>
-<header><strong>نواة <small>NAWAH</small></strong><a href="https://github.com/Mustafa-elsherif/nawah-llm">GitHub ↗</a></header>
-<main><span class="badge">٣٫٤ مليون معامل · ٦ طبقات</span>
-<h1>كيف يُكمل النموذج جملتك؟</h1>
-<p>جرّب نموذجًا عربيًا صغيرًا يتنبأ بالرمز التالي على جهازك. قد يختلق معلومات، فلا تعتمد عليه للإجابة عن الأسئلة.</p>
-<section><label for="q">بداية النص</label>
-<textarea id="q" rows="2" maxlength="180">في القرن</textarea>
-<nav><button>في عام</button><button>تأسست الجامعة</button><button>في القرن</button></nav>
-<hr><div class="row"><label>عدد الرموز <select id="n"><option>12</option><option selected>24</option><option>48</option></select></label>
-<label>التنوع <select id="temp"><option value="0">الأرجح</option><option value="0.7">متوسط</option><option value="1">أعلى</option></select></label>
-<button class="primary" id="go" disabled>أكمل النص</button></div></section>
-<section><div class="row"><h2>النص المُولّد</h2><small id="status" role="status">جارٍ تحميل النموذج والتحقق منه…</small></div>
-<span id="prefix"></span><output id="result"></output><small id="stats"></small></section>
-<section><h2>أول رمز بعد النص</h2><small>أعلى خمسة احتمالات من المفردات كاملة قبل ضبط التنوع. قد يمثل الرمز جزءًا من كلمة.</small><div id="choices"></div></section>
-<details><summary>كيف تقرأ النتيجة؟</summary>الرمز قد يكون جزءًا من كلمة. اختيار «الأرجح» يكرر نفس النتيجة، وزيادة التنوع تسمح بالسحب من أفضل ٢٠ احتمالًا. تتوقف التجربة عند رمز النهاية أو الحد المختار.</details></main>
-<footer>Mustafa ElSherif · <a href="https://github.com/Mustafa-elsherif/nawah-llm/blob/main/docs/model_card.md">بطاقة النموذج</a></footer>
-<script type="module" src="app.mjs"></script></body></html>
+<meta name="referrer" content="no-referrer">
+<title>نواة · نموذج يكتب بلسان مؤرخي مصر</title>
+<meta name="description" content="A 3.4-million-parameter Arabic language model trained on eight Egyptian chronicles, running in your browser.">
+<meta name="theme-color" content="#3a2a1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <figure class="nile">
+    <img src="photos/nilometer.webp" alt="عمود مقياس النيل في جزيرة الروضة بالقاهرة، داخل بئره الحجرية" width="800" height="530">
+    <figcaption>مقياس النيل في الروضة. كان المؤرخون يسجّلون كل عام إلى أي ذراع بلغ الماء.</figcaption>
+  </figure>
+  <div class="words">
+    <p class="name">نواة <span lang="en" dir="ltr">Nawah</span></p>
+    <h1>نموذج لغوي صغير يكتب بلسان مؤرخي مصر</h1>
+    <p class="lead">تعلّم من ثمانية كتب تاريخ عن مصر، من فتوح ابن عبد الحكم إلى عجائب الآثار للجبرتي: نحو ستة ملايين رمز. يعمل هنا على جهازك، بثلاثة ملايين ونصف معامل، ويخترع الأخبار اختراعًا، فلا تأخذ منه تاريخًا.</p>
+    <dl class="facts">
+      <div><dt>معاملات</dt><dd>٣٫٤ مليون</dd></div>
+      <div><dt>حجم الملف</dt><dd>٣٫٥ م.ب</dd></div>
+      <div><dt>كتب التدريب</dt><dd>٨</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="desk" aria-labelledby="w-title">
+    <h2 id="w-title">ابدأ الخبر، ويُكمله</h2>
+    <label for="q">بداية النص</label>
+    <textarea id="q" rows="2" maxlength="180">ثم دخلت سنة</textarea>
+    <nav aria-label="بدايات مقترحة"><button type="button">ثم دخلت سنة</button><button type="button">وفيها توفي</button><button type="button">وفي شهر رمضان</button><button type="button">وكان النيل</button></nav>
+    <div class="row">
+      <label>طول النص <select id="n"><option>12</option><option selected>24</option><option>48</option></select></label>
+      <label>التنوع <select id="temp"><option value="0">الأرجح</option><option value="0.7" selected>متوسط</option><option value="1">أعلى</option></select></label>
+      <button class="primary" id="go" type="button" disabled>أكمل الخبر</button>
+    </div>
+    <p id="status" role="status">جارٍ تحميل النموذج والتحقق من بصمته…</p>
+  </section>
+
+  <section class="folio" aria-labelledby="f-title">
+    <h2 id="f-title">الورقة</h2>
+    <p class="page"><span id="prefix"></span><output id="result"></output></p>
+    <p id="stats" class="small"></p>
+  </section>
+
+  <section class="next" aria-labelledby="c-title">
+    <h2 id="c-title">ما الذي يتوقعه بعد بدايتك؟</h2>
+    <p class="small">أعلى خمسة رموز بعد النص، من المفردات كلها، قبل ضبط التنوع. قد يكون الرمز جزءًا من كلمة.</p>
+    <div id="choices"></div>
+  </section>
+
+  <section class="about">
+    <h2>من أين تعلّم</h2>
+    <p>من نصوص <a href="https://openiti.org">مشروع OpenITI</a> المفتوحة لثمانية كتب: فتوح مصر لابن عبد الحكم، والإفادة والاعتبار لعبد اللطيف البغدادي، والمواعظ والاعتبار والسلوك واتعاظ الحنفا للمقريزي، والنجوم الزاهرة لابن تغري بردي، وحسن المحاضرة للسيوطي، وعجائب الآثار للجبرتي. حُجبت عنه أقسام منها لقياسه على نص لم يره.</p>
+    <p>النصوص مرخّصة بـ CC BY-NC-SA 4.0، فالأوزان المدرّبة عليها للاستعمال غير التجاري. الشيفرة بترخيص MIT.</p>
+  </section>
+</main>
+
+<footer>
+  <p>الصورة: داخل مقياس النيل في جزيرة الروضة، تصوير رولاند أونغر (Roland Unger)، بترخيص CC BY-SA 3.0، من ويكيميديا كومنز. الخطان: أميري وريم كوفي، بترخيص OFL.</p>
+  <p lang="en" dir="ltr">Mustafa ElSherif · <a href="https://github.com/Mustafa-elsherif/nawah-llm">Code</a> · <a href="https://github.com/Mustafa-elsherif/nawah-llm/blob/main/docs/model_card.md">Model card</a></p>
+</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
