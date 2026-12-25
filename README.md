@@ -29,6 +29,8 @@ An actual output for the prompt وفيها توفي الأمير ("and in that y
 
 On 582 sections it never saw (304,991 tokens):
 
+![Closer to the chronicles than the best n-gram. Perplexity on held-out text. Shorter is better.](docs/diagrams/results.webp)
+
 | Model | Perplexity | Bits per byte |
 |---|---|---|
 | Kneser-Ney 2-gram | 137.7 | 1.251 |
@@ -53,6 +55,8 @@ nawah write "ثم دخلت سنة" --seed 1 --max-tokens 60
 Training it again took 90 minutes on two CPU cores that were also doing other work; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What is inside
+
+![How it works. Eight chronicles: 3.5 million words, from the ninth century to the nineteenth. Tokenizer: Byte-level BPE, written here. Transformer: Rotary positions, SwiGLU, RMSNorm. int8: 3.5 MB, with no loss of perplexity. Browser: The same weights, after their checksum.](docs/diagrams/how-it-works.webp)
 
 | Part | File |
 |---|---|
